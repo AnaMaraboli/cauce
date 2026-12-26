@@ -266,3 +266,65 @@ body.dark {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+
+/* Mensaje del día: ilustración recuperada */
+.today-message {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 36%);
+  align-items: center;
+  gap: 24px;
+  margin: 22px 0 8px;
+  padding: 18px 26px 18px 30px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+}
+.today-message-copy { min-width: 0; }
+.today-message-copy h2 {
+  max-width: 540px;
+  margin: 9px 0 10px;
+  font-size: clamp(25px, 3vw, 38px);
+}
+.today-message-copy h2 span {
+  color: var(--accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 550;
+}
+.today-message-copy p {
+  max-width: 500px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.today-message-art {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.today-message-art img {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+}
+.dark .today-message-copy h2 span { color: #c5b2ff; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .today-message { background: var(--surface); }
+}
+@media (max-width: 760px) {
+  .today-message { grid-template-columns: 1fr minmax(115px, 34%); gap: 10px; padding: 17px; }
+  .today-message-art img { width: 100%; }
+  .today-message-copy h2 { font-size: clamp(22px, 5vw, 30px); }
+  .today-message-copy p { font-size: 13px; }
+}
+@media (max-width: 420px) {
+  .today-message { grid-template-columns: 1fr 112px; gap: 8px; padding: 14px; }
+  .today-message-copy h2 { font-size: 22px; }
+  .today-message-copy p { font-size: 12px; }
+}
