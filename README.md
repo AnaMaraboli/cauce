@@ -1,0 +1,1 @@
+CAUCE v2 — evolución del original. Despliegue: subir index.html a Netlify. Datos locales: se conserva la clave cauce2027. Exportar respaldo v2 antes de migrar o borrar datos. Incluye panorama, historial, revisión semanal, simulador y fechas flexibles. No requiere backend. Limitación: no se ejecutó prueba en navegador.\
