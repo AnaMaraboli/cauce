@@ -1,1418 +1,821 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F6F2EB">
-<title>CAUCE | Tu dirección importa</title>
-
-<style>
-:root{
-  --bg:#F6F2EB;
-  --surface:#FFFFFF;
-  --text:#233B35;
-  --muted:#718079;
-  --accent:#C76D53;
-  --soft:#E3E9DF;
-  --green:#73947B;
-  --border:#E7E2D9;
-  --shadow:0 8px 30px #233B350A;
-}
-
-@media(prefers-color-scheme:dark){
-  :root{
-    --bg:#17241F;
-    --surface:#23342D;
-    --text:#F3F0E8;
-    --muted:#A8B5AC;
-    --accent:#E08C72;
-    --soft:#30463A;
-    --green:#A9B9A5;
-    --border:#34463D;
-    --shadow:none;
-  }
-}
-
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font:15px/1.6 system-ui,sans-serif;
-}
-
-button,input,select,textarea{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
-
-header{
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:var(--bg);
-  border-bottom:1px solid var(--border);
-}
-
-.header-inner{
-  max-width:1200px;
-  margin:auto;
-  padding:14px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.logo{
-  font-family:Georgia,serif;
-  font-size:34px;
-  letter-spacing:-2px;
-  font-weight:bold;
-}
-
-.logo span{color:var(--accent)}
-
-nav{
-  display:flex;
-  gap:6px;
-}
-
-nav button{
-  border:0;
-  background:none;
-  color:var(--muted);
-  padding:9px 14px;
-  border-radius:10px;
-}
-
-nav button.active{
-  background:var(--soft);
-  color:var(--text);
-  font-weight:600;
-}
-
-main{
-  max-width:1200px;
-  margin:auto;
-  padding:36px 22px 90px;
-}
-
-h1,h2,h3{
-  font-family:Georgia,serif;
-  line-height:1.15;
-  font-weight:500;
-}
-
-h1{
-  font-size:clamp(32px,5vw,52px);
-  letter-spacing:-1.5px;
-  margin:10px 0 16px;
-}
-
-h2{
-  font-size:26px;
-  margin:0 0 14px;
-}
-
-h3{
-  font-size:21px;
-  margin:0 0 8px;
-}
-
-p{margin:0 0 14px}
-
-.muted{color:var(--muted)}
-
-.eyebrow{
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  color:var(--muted);
-}
-
-.hero{
-  max-width:760px;
-  margin-bottom:32px;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
-  margin-bottom:24px;
-}
-
-.card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:22px;
-  box-shadow:var(--shadow);
-}
-
-.stat-number{
-  font-family:Georgia,serif;
-  font-size:42px;
-  line-height:1.2;
-  margin:10px 0 4px;
-}
-
-.attention{color:var(--accent)}
-
-.insight{
-  background:var(--soft);
-  border-radius:22px;
-  padding:28px;
-  margin-bottom:30px;
-}
-
-.insight h2{
-  max-width:650px;
-}
-
-.section-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin:24px 0 16px;
-}
-
-.goal-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
-}
-
-.goal{
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
-
-.goal-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
-.badge{
-  font-size:12px;
-  padding:4px 10px;
-  border-radius:30px;
-  background:var(--soft);
-}
-
-.badge.warn{
-  color:var(--accent);
-}
-
-.progress{
-  height:9px;
-  border-radius:20px;
-  background:var(--border);
-  position:relative;
-  margin:12px 0 4px;
-}
-
-.progress-real{
-  height:100%;
-  border-radius:20px;
-  background:var(--green);
-}
-
-.progress-real.warn{
-  background:var(--accent);
-}
-
-.progress-expected{
-  position:absolute;
-  top:-4px;
-  width:2px;
-  height:17px;
-  background:var(--text);
-}
-
-.progress-labels{
-  display:flex;
-  justify-content:space-between;
-  font-size:13px;
-  color:var(--muted);
-}
-
-.actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-
-.btn{
-  border:1px solid var(--border);
-  background:transparent;
-  color:var(--text);
-  border-radius:10px;
-  padding:10px 15px;
-}
-
-.btn:hover{
-  background:var(--soft);
-}
-
-.btn.primary{
-  background:var(--text);
-  color:var(--bg);
-  border-color:var(--text);
-}
-
-.btn.accent{
-  background:var(--accent);
-  border-color:var(--accent);
-  color:#fff;
-}
-
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:14px;
-}
-
-label{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  font-size:13px;
-  color:var(--muted);
-}
-
-input,select,textarea{
-  width:100%;
-  border:1px solid var(--border);
-  background:var(--bg);
-  color:var(--text);
-  border-radius:10px;
-  padding:11px;
-}
-
-textarea{
-  min-height:100px;
-  resize:vertical;
-}
-
-.full{
-  grid-column:1/-1;
-}
-
-.timeline{
-  border-left:2px solid var(--border);
-  padding-left:24px;
-  margin-left:10px;
-}
-
-.event{
-  position:relative;
-  margin-bottom:24px;
-}
-
-.event:before{
-  content:"";
-  position:absolute;
-  left:-31px;
-  top:8px;
-  width:12px;
-  height:12px;
-  border-radius:50%;
-  background:var(--accent);
-}
-
-.result{
-  font-family:Georgia,serif;
-  font-size:34px;
-  margin:15px 0;
-}
-
-.empty{
-  padding:35px;
-  text-align:center;
-  border:1px dashed var(--border);
-  border-radius:18px;
-  color:var(--muted);
-}
-
-dialog{
-  width:min(680px,94vw);
-  max-height:90vh;
-  overflow:auto;
-  background:var(--surface);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:26px;
-}
-
-dialog::backdrop{
-  background:#0008;
-}
-
-dialog form{
-  display:grid;
-  gap:14px;
-}
-
-footer{
-  max-width:1200px;
-  margin:auto;
-  padding:20px;
-  color:var(--muted);
-  font-size:12px;
-  text-align:center;
-}
-
-@media(max-width:800px){
-  .stats{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .goal-grid{
-    grid-template-columns:1fr;
-  }
-
-  nav{
-    position:fixed;
-    bottom:0;
-    left:0;
-    right:0;
-    justify-content:space-around;
-    background:var(--surface);
-    border-top:1px solid var(--border);
-    padding:8px 4px;
-  }
-
-  nav button{
-    font-size:11px;
-    padding:8px 6px;
-  }
-
-  .header-inner{
-    justify-content:center;
-  }
-
-  main{
-    padding:26px 16px 100px;
-  }
-
-  .form-grid{
-    grid-template-columns:1fr;
-  }
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5fa">
+<meta name="description" content="CAUCE es tu espacio personal para organizar metas, registrar avances y explorar próximos pasos.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>CAUCE — Tu vida en movimiento</title>
+<script src="app.js" defer></script>
 </head>
-
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="logo">cauce<span>.</span></div>
-
-    <nav id="nav">
-      <button data-view="home">Inicio</button>
-      <button data-view="goals">Metas</button>
-      <button data-view="review">Revisión</button>
-      <button data-view="simulator">Simular</button>
-      <button data-view="history">Historial</button>
-    </nav>
-  </div>
+<div class="app-container">
+<!-- ENCABEZADO -->
+<a class="skip-link" href="#main-content">Saltar al contenido</a>
+<header class="topbar">
+<button class="brand" type="button" onclick="navigate('inicio')" aria-label="CAUCE, ir a Hoy">
+<div class="brand-icon">
+<svg width="38" height="38"
+viewBox="0 0 100 100">
+<rect width="100"
+height="100"
+rx="28"
+fill="#6C4DF6"/>
+<path d="M20 68
+C40 68 34 30 58 30
+C75 30 68 57 83 57"
+fill="none"
+stroke="#FFE184"
+stroke-width="9"
+stroke-linecap="round"/>
+<circle cx="82"
+cy="57"
+r="7"
+fill="#FFB89E"/>
+</svg>
+</div>
+<div>
+<div class="brand-name">
+cauce<span>.</span>
+</div>
+<div class="brand-subtitle">
+Tu vida en movimiento
+</div>
+</div>
+</button>
+<button class="button primary"
+onclick="openGoalModal()">
+<span>+</span> Nueva meta
+</button>
 </header>
+<!-- AVISO DE DEMOSTRACIÓN -->
+<div id="demo-banner"
+class="demo-banner hidden">
+<div>
+<strong>Modo exploración</strong>
+<span>
+Estás viendo datos de demostración.
+</span>
+</div>
+<button class="button small"
+onclick="exitDemo()">
+Salir de demostración
+</button>
+</div>
+<!-- NAVEGACIÓN -->
+<nav aria-label="Navegación principal" class="navigation"
+id="navigation">
+<button data-view="inicio"
+onclick="navigate('inicio')">
+<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg></span>
+<span>Hoy</span>
+</button>
+<button data-view="camino"
+onclick="navigate('camino')">
+<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></span>
+<span>Mi camino</span>
+</button>
+<button data-view="simulador"
+onclick="navigate('simulador')">
+<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 9-9 9-9-9z"/></svg></span>
+<span>¿Y si...?</span>
+</button>
+<button data-view="recuperar"
+onclick="navigate('recuperar')">
+<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c5 0 4-10 10-10h7m-4-4 4 4-4 4"/></svg></span>
+<span>Recuperar</span>
+</button>
+<button data-view="historia"
+onclick="navigate('historia')">
+<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+<span>Mi historia</span>
+</button>
+<button data-view="semana"
+onclick="navigate('semana')">
+<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg></span>
+<span>Mi semana</span>
+</button>
+<button data-view="ajustes"
+onclick="navigate('ajustes')">
+<span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--surface)"/><circle cx="15" cy="17" r="3" fill="var(--surface)"/></svg></span>
+<span>Ajustes</span>
+</button>
+</nav>
+<!-- CONTENIDO PRINCIPAL -->
+<main id="main-content" tabindex="-1">
+<!-- INICIO -->
+<section id="view-inicio"
+class="view">
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow"><span class="status-dot"></span> TU ESPACIO PERSONAL</div>
+<h1>Haz espacio para <span>avanzar.</span></h1>
+<p>Organiza tus metas, encuentra tu siguiente paso y celebra cada movimiento.</p>
+<div class="hero-actions">
+<button class="button hero-primary" onclick="openGoalModal()">+ Crear una meta</button>
+<button class="button hero-secondary" onclick="startDemo()">Explorar demo <span aria-hidden="true">↗</span></button>
+</div>
+</div>
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 540 350" class="hero-illustration" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="ribbon" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#7044e8"/><stop offset=".36" stop-color="#a68aff"/><stop offset=".65" stop-color="#e4b2f0"/><stop offset="1" stop-color="#ffbd93"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5530b7"/><stop offset=".55" stop-color="#9564e8"/><stop offset="1" stop-color="#f08e91"/></linearGradient>
+<radialGradient id="orb"><stop stop-color="#ffe7aa"/><stop offset=".7" stop-color="#ffc38e"/><stop offset="1" stop-color="#e9897e"/></radialGradient>
+<filter id="shade" x="-30%" y="-50%" width="170%" height="220%"><feGaussianBlur stdDeviation="11"/></filter>
+<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#cfbcff" opacity=".28"/></pattern>
+</defs>
+<rect x="20" y="12" width="510" height="320" rx="24" fill="url(#dots)"/>
+<g fill="none" stroke="#c6b2ff" opacity=".22">
+<ellipse cx="280" cy="180" rx="224" ry="110" transform="rotate(-22 280 180)"/>
+<ellipse cx="280" cy="180" rx="199" ry="92" transform="rotate(-22 280 180)"/>
+<ellipse cx="280" cy="180" rx="173" ry="75" transform="rotate(-22 280 180)"/>
+</g>
+<path d="M45 275 C140 270 111 147 226 169 S341 76 448 95" fill="none" stroke="#170b43" stroke-width="52" opacity=".55" filter="url(#shade)" transform="translate(0 24)"/>
+<path d="M45 275 C140 270 111 147 226 169 S341 76 448 95" fill="none" stroke="url(#edge)" stroke-width="51" stroke-linecap="round" transform="translate(0 10)"/>
+<path d="M45 275 C140 270 111 147 226 169 S341 76 448 95" fill="none" stroke="url(#ribbon)" stroke-width="49" stroke-linecap="round"/>
+<path d="M45 264 C135 259 113 136 226 158 S341 65 448 84" fill="none" stroke="#fff0ff" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
+<circle cx="450" cy="82" r="22" fill="url(#orb)"/>
+<circle cx="46" cy="266" r="12" fill="#f7ac9b"/>
+<path d="M124 65 l4 13 13 4 -13 4 -4 13 -4 -13 -13 -4 13 -4Z" fill="#ffd39b"/>
+<path d="M382 250 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3Z" fill="#cbb7ff"/>
+<circle cx="333" cy="39" r="4" fill="#c3a8ff"/><circle cx="485" cy="178" r="5" fill="#ffb495"/>
+</svg>
+</div></div>
+<!-- SIGUIENTE MOVIMIENTO -->
+<div class="section-heading">
+<div>
+<div class="eyebrow">
+EMPIEZA POR ALGO POSIBLE
+</div>
+<h2>Tu siguiente movimiento</h2>
+</div>
+</div>
+<div class="next-card">
+<div class="next-icon">
+<svg width="34"
+height="34"
+viewBox="0 0 100 100">
+<circle cx="50"
+cy="50"
+r="45"
+fill="#6C4DF6"/>
+<path d="M28 52 L43 67 L73 35"
+stroke="white"
+stroke-width="9"
+fill="none"
+stroke-linecap="round"
+stroke-linejoin="round"/>
+</svg>
+</div>
+<div class="next-content">
+<h3 id="next-title">
+Todo empieza con algo pequeño.
+</h3>
+<p id="next-description">
+Crea una meta y descubre qué puedes
+hacer hoy para acercarte a ella.
+</p>
+</div>
+<button id="next-button"
+class="button primary"
+onclick="openGoalModal()">
+Comenzar
+</button>
+</div>
+<!-- INDICADORES -->
+<div class="section-heading">
+<div>
+<div class="eyebrow">
+UNA MIRADA RÁPIDA
+</div>
+<h2>Tu movimiento</h2>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-card purple">
+<div class="stat-icon">◎</div>
+<div class="stat-value"
+id="stat-goals">0</div>
+<div class="stat-label">
+Metas en movimiento
+</div>
+</div>
+<div class="stat-card peach">
+<div class="stat-icon">↗</div>
+<div class="stat-value"
+id="stat-progress">0%</div>
+<div class="stat-label">
+Avance promedio
+</div>
+</div>
+<div class="stat-card mint">
+<div class="stat-icon">✳</div>
+<div class="stat-value"
+id="stat-events">0</div>
+<div class="stat-label">
+Movimientos registrados
+</div>
+</div>
+<div class="stat-card yellow">
+<div class="stat-icon">↝</div>
+<div class="stat-value"
+id="stat-recoveries">0</div>
+<div class="stat-label">
+Rumbos recuperados
+</div>
+</div>
+</div>
+<!-- METAS DESTACADAS -->
+<div class="section-heading">
+<div>
+<div class="eyebrow">
+LO QUE ESTÁS CONSTRUYENDO
+</div>
+<h2>Tu camino</h2>
+</div>
+<button class="button ghost"
+onclick="navigate('camino')">
+Ver todo →
+</button>
+</div>
+<div id="dashboard-goals"
+class="goals-grid">
+</div>
+<!-- DESCUBRIMIENTO -->
+<div class="discovery-card">
+<div class="discovery-icon">✦</div>
+<div>
+<div class="eyebrow">
+UNA IDEA PARA EXPLORAR
+</div>
+<h3 id="insight-title">
+El progreso no siempre es lineal.
+</h3>
+<p id="insight-text">
+Cambiar la estrategia puede ser una
+forma de seguir avanzando.
+</p>
+</div>
+<button class="button light"
+onclick="refreshInsight()">
+Otra idea ↻
+</button>
+</div>
+</section>
+<!-- MI CAMINO -->
+<section id="view-camino"
+class="view hidden">
+<div class="page-intro purple-intro">
+<div class="eyebrow">
+TUS POSIBILIDADES
+</div>
+<h1>Tu camino.</h1>
+<p>
+No todas las metas necesitan avanzar
+al mismo ritmo. Tú decides qué merece
+tu atención.
+</p>
+<button class="button primary"
+onclick="openGoalModal()">
++ Crear una meta
+</button>
+</div>
+<div class="section-heading">
+<h2>Metas en movimiento</h2>
+</div>
+<div id="all-goals"
+class="goals-grid">
+</div>
+</section>
+<!-- SIMULADOR -->
+<section id="view-simulador"
+class="view hidden">
+<div class="page-intro peach-intro">
+<div class="eyebrow">
+LABORATORIO DE POSIBILIDADES
+</div>
+<h1>¿Y si...?</h1>
+<p>
+Experimenta con diferentes ritmos y
+descubre cómo podrían cambiar tus
+resultados.
+</p>
+</div>
+<div class="simulator-layout">
+<div class="panel">
+<h2>Diseña un escenario</h2>
+<p class="muted">
+No necesitas modificar tu plan real
+para explorar una alternativa.
+</p>
+<label for="simulation-goal">
+Selecciona una meta
+</label>
+<select id="simulation-goal"
+onchange="prepareSimulation()">
+</select>
+<label for="simulation-rate">
+Avance semanal
 
-<main id="app"></main>
-
-<footer>
-  CAUCE · Tu dirección importa · Datos almacenados localmente
+</label>
+<input type="number" id="simulation-rate" min="0.01" step="any" value="3" oninput="updateSimulationLabel()">
+<p class="field-hint">En las unidades de tu meta por semana.</p>
+<label for="simulation-weeks">
+Horizonte de exploración
+<span id="weeks-label">12 semanas</span>
+</label>
+<input type="range"
+id="simulation-weeks"
+min="1"
+max="52"
+value="12"
+oninput="updateSimulationLabel()">
+<button class="button primary full"
+onclick="runSimulation()">
+Explorar este escenario →
+</button>
+</div>
+<div class="panel simulation-result">
+<div class="eyebrow">
+RESULTADO ESTIMADO
+</div>
+<h2>Una posibilidad futura</h2>
+<div class="simulation-circle">
+<svg viewBox="0 0 200 200">
+<circle cx="100"
+cy="100"
+r="82"
+fill="none"
+stroke="#EEE9FA"
+stroke-width="16"/>
+<circle id="simulation-ring"
+cx="100"
+cy="100"
+r="82"
+fill="none"
+stroke="#6C4DF6"
+stroke-width="16"
+stroke-linecap="round"
+stroke-dasharray="515.22"
+stroke-dashoffset="515.22"
+transform="rotate(-90 100 100)"/>
+</svg>
+<div>
+<strong id="simulation-percent">
+0%
+</strong>
+<span>avance potencial</span>
+</div>
+</div>
+<div class="simulation-details">
+<div>
+<span>Avance adicional</span>
+<strong id="simulation-additional">
+0
+</strong>
+</div>
+<div>
+<span>Progreso proyectado</span>
+<strong id="simulation-total">
+0
+</strong>
+</div>
+<div>
+<span>Semanas hasta completar desde hoy</span>
+<strong id="simulation-time">
+—
+</strong>
+</div>
+</div>
+<p class="simulation-note">
+Es una proyección lineal orientativa,
+no una predicción ni una garantía.
+</p>
+</div>
+</div>
+</section>
+<!-- RECUPERAR -->
+<section id="view-recuperar"
+class="view hidden">
+<div class="page-intro mint-intro">
+<div class="eyebrow">
+VOLVER A MOVERSE
+</div>
+<h1>Recuperar el rumbo.</h1>
+<p>
+El plan cambió. Eso no significa que
+el objetivo haya desaparecido.
+</p>
+</div>
+<div class="recovery-steps">
+<div class="recovery-step">
+<span>01</span>
+<h3>Reconocer</h3>
+<p>
+¿Qué cambió desde que diseñaste
+tu plan?
+</p>
+</div>
+<div class="recovery-step">
+<span>02</span>
+<h3>Reorientar</h3>
+<p>
+¿Qué alternativa sigue siendo
+posible?
+</p>
+</div>
+<div class="recovery-step">
+<span>03</span>
+<h3>Reiniciar</h3>
+<p>
+¿Cuál es el movimiento más
+pequeño que puedes realizar?
+</p>
+</div>
+</div>
+<div class="section-heading">
+<h2>Metas para reorientar</h2>
+</div>
+<div id="recovery-goals"
+class="goals-grid">
+</div>
+</section>
+<!-- HISTORIA -->
+<section id="view-historia"
+class="view hidden">
+<div class="page-intro yellow-intro">
+<div class="eyebrow">
+TU EVOLUCIÓN
+</div>
+<h1>Tu historia.</h1>
+<p>
+Cada movimiento deja una señal.
+Incluso los cambios de dirección
+forman parte de tu recorrido.
+</p>
+</div>
+<div class="section-heading">
+<h2>Tu movimiento visual</h2>
+</div>
+<div class="panel">
+<div class="activity-chart"
+id="activity-chart">
+</div>
+<div class="chart-caption">
+Actividad registrada durante los
+últimos siete días.
+</div>
+</div>
+<div class="section-heading">
+<h2>Línea de movimiento</h2>
+</div>
+<div id="history-list"
+class="timeline">
+</div>
+</section>
+<!-- REVISIÓN SEMANAL -->
+<section id="view-semana"
+class="view hidden">
+<div class="page-intro purple-intro">
+<div class="eyebrow">
+UNA PAUSA PARA OBSERVAR
+</div>
+<h1>Tu semana en perspectiva.</h1>
+<p>
+Antes de comenzar algo nuevo,
+observa lo que ya sucedió.
+</p>
+</div>
+<div class="weekly-layout">
+<div class="panel">
+<h2>Lo que ocurrió</h2>
+<div class="weekly-stat">
+<span>Movimientos registrados</span>
+<strong id="weekly-events">0</strong>
+</div>
+<div class="weekly-stat">
+<span>Avances realizados</span>
+<strong id="weekly-progress">0</strong>
+</div>
+<div class="weekly-stat">
+<span>Recuperaciones</span>
+<strong id="weekly-recoveries">0</strong>
+</div>
+</div>
+<div class="panel">
+<h2>Una conversación contigo</h2>
+<label for="weekly-achievement">
+¿Qué avanzó esta semana?
+</label>
+<textarea id="weekly-achievement"
+placeholder="Incluso algo pequeño...">
+</textarea>
+<label for="weekly-learning">
+¿Qué aprendiste?
+</label>
+<textarea id="weekly-learning"
+placeholder="Algo que ahora comprendes mejor...">
+</textarea>
+<label for="weekly-next">
+¿Qué merece tu atención
+la próxima semana?
+</label>
+<textarea id="weekly-next"
+placeholder="Una prioridad posible...">
+</textarea>
+<button class="button primary"
+onclick="saveWeeklyReview()">
+Guardar reflexión
+</button>
+</div>
+</div>
+</section>
+<!-- AJUSTES -->
+<section id="view-ajustes"
+class="view hidden">
+<div class="page-intro purple-intro">
+<div class="eyebrow">
+TU ESPACIO
+</div>
+<h1>Personaliza tu experiencia.</h1>
+<p>
+Tú decides cómo conservar y
+administrar tu información.
+</p>
+</div>
+<div class="settings-grid">
+<div class="panel">
+<div class="settings-icon">↓</div>
+<h2>Exportar datos</h2>
+<p>
+Descarga una copia JSON de tus
+metas, movimientos y reflexiones.
+</p>
+<button class="button primary"
+onclick="exportData()">
+Descargar respaldo
+</button>
+</div>
+<div class="panel">
+<div class="settings-icon">↑</div>
+<h2>Importar datos</h2>
+<p>
+Recupera una copia de seguridad
+compatible con CAUCE 3.0.
+</p>
+<input type="file"
+id="import-file"
+accept=".json,application/json"
+onchange="importData(event)">
+</div>
+<div class="panel">
+<div class="settings-icon">◐</div>
+<h2>Apariencia</h2>
+<p>
+Alterna entre el modo claro y oscuro.
+</p>
+<button class="button secondary"
+onclick="toggleTheme()">
+Cambiar apariencia
+</button>
+</div>
+<div class="panel">
+<div class="settings-icon">◉</div>
+<h2>Modo demostración</h2>
+<p>
+Explora CAUCE con información
+ficticia sin modificar tus metas.
+</p>
+<button class="button secondary"
+onclick="startDemo()">
+Explorar CAUCE
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- PIE DE PÁGINA -->
+<footer class="footer">
+<div>
+<strong>cauce<span>.</span></strong>
+<p>
+Explora. Ajusta. Descubre. Avanza.
+</p>
+</div>
+<div>
+<p>
+Tus datos se guardan en este navegador.
+</p>
+<small>
+CAUCE · 3.1
+</small>
+</div>
 </footer>
+</div>
+<!-- VENTANA PARA CREAR METAS -->
+<dialog aria-labelledby="modal-title" id="goal-modal"
+class="modal">
+<div class="modal-header">
+<div>
+<div class="eyebrow">
+UN NUEVO MOVIMIENTO
+</div>
+<h2 id="modal-title">
+Crear una meta
+</h2>
+</div>
+<button class="close-button" aria-label="Cerrar ventana"
+onclick="closeGoalModal()">
+×
+</button>
+</div>
+<input type="hidden"
+id="goal-id">
+<label for="goal-name">
+¿Qué quieres mover?
+</label>
+<input id="goal-name" maxlength="120"
+type="text"
+placeholder="Ej. Aprender Python">
+<label for="goal-reason">
+¿Por qué es importante?
+</label>
+<textarea id="goal-reason" maxlength="4000"
+placeholder="La razón detrás de esta meta">
+</textarea>
+<div class="form-grid">
+<div>
+<label for="goal-target">
+Objetivo
+</label>
+<input id="goal-target"
+type="number"
+min="0.01"
+step="any"
+value="100">
+</div>
+<div>
+<label for="goal-current">
+Avance actual
+</label>
+<input id="goal-current"
+type="number"
+min="0"
+step="any"
+value="0">
+</div>
+</div>
+<label for="goal-unit">
+Unidad de medida
+</label>
+<input id="goal-unit" maxlength="40"
+type="text"
+placeholder="%, horas, pesos, páginas..."
+value="%">
+<label for="goal-next">
+¿Cuál es tu siguiente paso?
+</label>
+<textarea id="goal-next" maxlength="4000"
+placeholder="Una acción concreta y posible">
+</textarea>
+<div class="field-label" id="color-label">Color de la meta</div>
+<div class="color-options" role="group" aria-labelledby="color-label">
+<button class="color-choice selected"
+data-color="purple"
+onclick="selectColor('purple')"
+aria-label="Violeta"></button>
+<button class="color-choice"
+data-color="peach"
+onclick="selectColor('peach')"
+aria-label="Durazno"></button>
+<button class="color-choice"
+data-color="mint"
+onclick="selectColor('mint')"
+aria-label="Menta"></button>
+<button class="color-choice"
+data-color="yellow"
+onclick="selectColor('yellow')"
+aria-label="Amarillo"></button>
+</div>
+<div class="modal-actions">
+<button class="button light"
+onclick="closeGoalModal()">
+Cancelar
+</button>
+<button class="button primary"
+onclick="saveGoal()">
+Guardar meta →
+</button>
+</div>
+</dialog>
+<!-- VENTANA DE AVANCE -->
+<dialog aria-labelledby="progress-title" id="progress-modal"
+class="modal">
+<div class="modal-header">
+<div>
+<div class="eyebrow">
+UN PASO MÁS
+</div>
+<h2 id="progress-title">Hoy avancé.</h2>
+</div>
+<button class="close-button" aria-label="Cerrar ventana"
+onclick="closeProgressModal()">
+×
+</button>
+</div>
+<input type="hidden"
+id="progress-goal-id">
+<label for="progress-value">
+¿Cuánto avanzaste?
+</label>
+<input id="progress-value"
+type="number"
+min="0.01"
+step="any"
+value="1">
+<label for="progress-note">
+¿Qué sucedió?
+</label>
+<textarea id="progress-note" maxlength="4000"
+placeholder="Describe tu movimiento">
+</textarea>
+<div class="modal-actions">
+<button class="button light"
+onclick="closeProgressModal()">
+Cancelar
+</button>
+<button class="button primary"
+onclick="saveProgress()">
+Registrar movimiento
+</button>
+</div>
+</dialog>
+<!-- VENTANA DE RECUPERACIÓN -->
+<dialog aria-labelledby="recovery-title" id="recovery-modal"
+class="modal">
+<div class="modal-header">
+<div>
+<div class="eyebrow">
+CAMBIAR NO ES ABANDONAR
+</div>
+<h2 id="recovery-title">Un nuevo rumbo.</h2>
+</div>
+<button class="close-button" aria-label="Cerrar ventana"
+onclick="closeRecoveryModal()">
+×
+</button>
+</div>
+<input type="hidden"
+id="recovery-goal-id">
+<label for="recovery-reason">
+¿Qué cambió?
+</label>
+<textarea id="recovery-reason"
+placeholder="Tiempo, recursos, prioridades...">
+</textarea>
+<label for="recovery-action">
+¿Cuál es tu nueva alternativa?
+</label>
+<textarea id="recovery-action"
+placeholder="Una estrategia diferente">
+</textarea>
+<label for="recovery-next">
+Tu siguiente pequeño paso
+</label>
+<textarea id="recovery-next"
+placeholder="Algo que puedas hacer">
+</textarea>
+<div class="modal-actions">
+<button class="button light"
+onclick="closeRecoveryModal()">
+Cancelar
+</button>
+<button class="button primary"
+onclick="saveRecovery()">
+Recuperar rumbo →
+</button>
+</div>
+</dialog>
+<!-- NOTIFICACIONES -->
+<div id="notification"
+class="notification hidden"
+role="status">
+<div class="notification-icon">
+✓
+</div>
+<div>
+<strong id="notification-title">
+Movimiento registrado
+</strong>
+<p id="notification-text">
+Tu camino sigue en construcción.
+</p>
+</div>
+</div>
 
-<dialog id="dialog"></dialog>
-
-<script>
-"use strict";
-
-/* =========================
-   1. ESTADO Y PERSISTENCIA
-========================= */
-
-const KEY="cauce2027";
-const HISTORY_KEY="cauce2027_historial_v2";
-
-let goals=[];
-let history=[];
-let view="home";
-
-const app=document.getElementById("app");
-const dialog=document.getElementById("dialog");
-
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
-}[c]));
-
-const today=()=>new Date().toLocaleDateString("sv");
-
-const number=n=>Number(n||0).toLocaleString(
-  "es-CL",
-  {maximumFractionDigits:2}
-);
-
-const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
-
-function days(a,b){
-  return (
-    new Date(b+"T00:00:00")-
-    new Date(a+"T00:00:00")
-  )/86400000;
-}
-
-function normalize(m){
-  return {
-    ...m,
-    id:m.id||id(),
-    titulo:String(m.titulo||"Meta"),
-    area:String(m.area||"Personal"),
-    meta:Number(m.meta||1),
-    actual:Number(m.actual||0),
-    base:Number(m.base||0),
-    unidad:String(m.unidad||"unidades"),
-    desde:m.desde||today(),
-    hasta:m.hasta||today(),
-    paso:String(m.paso||""),
-    porque:String(m.porque||""),
-    plan:String(m.plan||""),
-    log:Array.isArray(m.log)?m.log:[]
-  };
-}
-
-function load(){
-  try{
-    const data=JSON.parse(localStorage.getItem(KEY)||"[]");
-    goals=Array.isArray(data)?data.map(normalize):[];
-    history=JSON.parse(
-      localStorage.getItem(HISTORY_KEY)||"[]"
-    );
-  }catch(e){
-    goals=[];
-    history=[];
-  }
-}
-
-function save(){
-  try{
-    localStorage.setItem(KEY,JSON.stringify(goals));
-    localStorage.setItem(
-      HISTORY_KEY,
-      JSON.stringify(history)
-    );
-  }catch(e){
-    alert("No fue posible guardar. Exporta un respaldo.");
-  }
-}
-
-function event(type,goal,detail){
-  history.push({
-    id:id(),
-    fecha:new Date().toISOString(),
-    tipo:type,
-    goalId:goal?.id||null,
-    titulo:goal?.titulo||"",
-    detalle:detail
-  });
-}
-
-/* =========================
-   2. MOTOR DE CÁLCULO
-========================= */
-
-function calculate(m){
-  const duration=Math.max(1,days(m.desde,m.hasta));
-
-  const elapsed=Math.min(
-    1,
-    Math.max(0,days(m.desde,today())/duration)
-  );
-
-  const expected=
-    m.base+(m.meta-m.base)*elapsed;
-
-  const realPercent=Math.max(
-    0,
-    Math.min(100,m.actual/m.meta*100)
-  );
-
-  const expectedPercent=Math.max(
-    0,
-    Math.min(100,expected/m.meta*100)
-  );
-
-  const gap=(expected-m.actual)/m.meta;
-
-  let status="En el cauce";
-  let warning=false;
-
-  if(m.actual>=m.meta){
-    status="Lograda";
-  }else if(today()<m.desde){
-    status="Por comenzar";
-  }else if(gap>.15){
-    status="Fuera del cauce";
-    warning=true;
-  }else if(gap>.05){
-    status="Desvío leve";
-    warning=true;
-  }
-
-  const remainingWeeks=Math.max(
-    1/7,
-    days(
-      today()>m.desde?today():m.desde,
-      m.hasta
-    )/7
-  );
-
-  const rate=Math.max(
-    0,
-    m.meta-m.actual
-  )/remainingWeeks;
-
-  return {
-    expected,
-    realPercent,
-    expectedPercent,
-    status,
-    warning,
-    rate,
-    gap
-  };
-}
-
-/* =========================
-   3. COMPONENTES
-========================= */
-
-function button(text,action,style=""){
-  return `<button class="btn ${style}" 
-    data-action="${action}">
-    ${text}
-  </button>`;
-}
-
-function stat(label,value,description,warning=false){
-  return `
-  <article class="card">
-    <div class="eyebrow">${label}</div>
-    <div class="stat-number ${warning?"attention":""}">
-      ${value}
-    </div>
-    <div class="muted">${description}</div>
-  </article>`;
-}
-
-function goalCard(m){
-  const c=calculate(m);
-
-  return `
-  <article class="card goal">
-
-    <div class="goal-top">
-      <span class="eyebrow">${esc(m.area)}</span>
-      <span class="badge ${c.warning?"warn":""}">
-        ${c.status}
-      </span>
-    </div>
-
-    <h3>${esc(m.titulo)}</h3>
-
-    <div>
-      <div class="progress">
-        <div class="progress-real 
-          ${c.warning?"warn":""}"
-          style="width:${c.realPercent}%">
-        </div>
-
-        <div class="progress-expected"
-          style="left:${c.expectedPercent}%">
-        </div>
-      </div>
-
-      <div class="progress-labels">
-        <span>Real ${number(c.realPercent)}%</span>
-        <span>Esperado ${number(c.expectedPercent)}%</span>
-      </div>
-    </div>
-
-    <p>
-      <strong>${number(m.actual)} de 
-      ${number(m.meta)} ${esc(m.unidad)}</strong>
-      <br>
-      <span class="muted">
-        Ritmo necesario:
-        ${number(c.rate)} por semana
-      </span>
-    </p>
-
-    <div class="actions">
-      ${button("Registrar avance","advance:"+m.id,"primary")}
-      ${button("Recalibrar","adjust:"+m.id)}
-      ${button("Detalle","detail:"+m.id)}
-    </div>
-
-  </article>`;
-}
-
-function empty(text){
-  return `<div class="empty">${text}</div>`;
-}
-
-/* =========================
-   4. PANTALLAS
-========================= */
-
-function home(){
-  const total=goals.length;
-
-  const completed=goals.filter(
-    m=>m.actual>=m.meta
-  ).length;
-
-  const alerts=goals.filter(
-    m=>calculate(m).warning
-  ).length;
-
-  const average=total
-    ?Math.round(
-      goals.reduce(
-        (sum,m)=>sum+calculate(m).realPercent,
-        0
-      )/total
-    )
-    :0;
-
-  return `
-  <section class="hero">
-    <div class="eyebrow">Tu dirección importa</div>
-    <h1>
-      Lo importante no es avanzar siempre.
-      Es saber hacia dónde vuelves.
-    </h1>
-    <p class="muted">
-      Un sistema para observar, decidir,
-      adaptar y continuar.
-    </p>
-  </section>
-
-  <section class="stats">
-    ${stat("Metas",total,"En seguimiento")}
-    ${stat("Logradas",completed,"Objetivos alcanzados")}
-    ${stat("Atención",alerts,"Requieren una decisión",true)}
-    ${stat("Avance",average+"%","Promedio general")}
-  </section>
-
-  <section class="insight">
-    <div class="eyebrow">Tu próxima decisión</div>
-
-    <h2>
-      ${alerts
-        ?"Revisa las metas que necesitan atención."
-        :"Mantén la dirección con un paso posible."}
-    </h2>
-
-    <p>
-      ${alerts
-        ?"No necesitas recuperar todo hoy. Identifica el obstáculo y decide cómo continuar."
-        :"Elige una acción concreta que puedas sostener."}
-    </p>
-
-    ${button(
-      alerts?"Revisar mis metas":"Crear una meta",
-      alerts?"navigate:goals":"new",
-      "primary"
-    )}
-  </section>
-
-  <div class="section-title">
-    <h2>Tus metas</h2>
-    ${button("+ Nueva meta","new","primary")}
-  </div>
-
-  <section class="goal-grid">
-    ${goals.length
-      ?goals.slice(0,4).map(goalCard).join("")
-      :empty("Todavía no hay metas registradas.")}
-  </section>`;
-}
-
-function goalsPage(){
-  return `
-  <div class="section-title">
-    <div>
-      <div class="eyebrow">Dirección</div>
-      <h1>Mis metas</h1>
-    </div>
-    ${button("+ Nueva meta","new","primary")}
-  </div>
-
-  <section class="goal-grid">
-    ${goals.length
-      ?goals.map(goalCard).join("")
-      :empty("Crea tu primera meta.")}
-  </section>`;
-}
-
-function reviewPage(){
-  const pending=goals.filter(
-    m=>calculate(m).warning
-  );
-
-  return `
-  <div class="eyebrow">Observar y decidir</div>
-  <h1>Revisión semanal</h1>
-
-  <section class="stats">
-    ${stat("Activas",goals.length,"Metas registradas")}
-    ${stat(
-      "Atención",
-      pending.length,
-      "Posibles decisiones",
-      true
-    )}
-  </section>
-
-  <article class="card">
-    <h2>¿Qué cambió esta semana?</h2>
-
-    <form id="reviewForm" class="form-grid">
-
-      <label class="full">
-        ¿Qué funcionó?
-        <textarea name="funciono" required></textarea>
-      </label>
-
-      <label class="full">
-        ¿Qué obstáculo apareció?
-        <textarea name="obstaculo" required></textarea>
-      </label>
-
-      <label class="full">
-        ¿Qué recurso necesito?
-        <textarea name="recurso"></textarea>
-      </label>
-
-      <label class="full">
-        Mi primera decisión para la próxima semana
-        <textarea name="accion" required></textarea>
-      </label>
-
-      <button class="btn primary full">
-        Guardar revisión
-      </button>
-
-    </form>
-  </article>`;
-}
-
-function simulatorPage(){
-  if(!goals.length){
-    return `
-    <h1>Simulador</h1>
-    ${empty("Necesitas una meta para simular escenarios.")}
-    `;
-  }
-
-  return `
-  <div class="eyebrow">Explorar posibilidades</div>
-  <h1>Simulador de ritmo</h1>
-
-  <article class="card">
-
-    <form id="simulatorForm" class="form-grid">
-
-      <label class="full">
-        Meta
-        <select name="goalId">
-          ${goals.map(m=>`
-            <option value="${esc(m.id)}">
-              ${esc(m.titulo)}
-            </option>
-          `).join("")}
-        </select>
-      </label>
-
-      <label>
-        Ritmo semanal
-        <input name="rate"
-          type="number"
-          min="0.01"
-          step="any"
-          required>
-      </label>
-
-      <label>
-        Semanas disponibles
-        <input name="weeks"
-          type="number"
-          min="1"
-          step="1"
-          required>
-      </label>
-
-      <button class="btn primary full">
-        Simular escenario
-      </button>
-
-    </form>
-
-    <div id="simulationResult"></div>
-
-  </article>`;
-}
-
-function historyPage(){
-  return `
-  <div class="eyebrow">Evidencia de continuidad</div>
-  <h1>Historial</h1>
-
-  ${history.length
-    ?`<div class="timeline">
-      ${history.slice().reverse().map(e=>`
-        <article class="event">
-          <div class="eyebrow">
-            ${new Date(e.fecha).toLocaleDateString("es-CL")}
-            · ${esc(e.tipo)}
-          </div>
-          <h3>${esc(e.titulo||"Revisión personal")}</h3>
-          <p>${esc(e.detalle)}</p>
-        </article>
-      `).join("")}
-      </div>`
-    :empty("Todavía no hay decisiones registradas.")}
-  `;
-}
-
-/* =========================
-   5. NAVEGACIÓN
-========================= */
-
-function render(){
-  const pages={
-    home,
-    goals:goalsPage,
-    review:reviewPage,
-    simulator:simulatorPage,
-    history:historyPage
-  };
-
-  app.innerHTML=pages[view]();
-
-  document.querySelectorAll("nav button").forEach(b=>{
-    b.classList.toggle(
-      "active",
-      b.dataset.view===view
-    );
-  });
-
-  bindForms();
-}
-
-document.getElementById("nav").onclick=e=>{
-  const b=e.target.closest("[data-view]");
-  if(!b)return;
-  view=b.dataset.view;
-  render();
-};
-
-/* =========================
-   6. FORMULARIOS MODALES
-========================= */
-
-function openDialog(title,content,onSubmit){
-  dialog.innerHTML=`
-    <form id="dialogForm">
-      <h2>${title}</h2>
-      ${content}
-      <div class="actions">
-        <button class="btn primary">Guardar</button>
-        <button type="button"
-          class="btn"
-          data-close>Cancelar</button>
-      </div>
-    </form>`;
-
-  dialog.querySelector("[data-close]").onclick=()=>{
-    dialog.close();
-  };
-
-  dialog.querySelector("form").onsubmit=e=>{
-    e.preventDefault();
-    const data=Object.fromEntries(
-      new FormData(e.target)
-    );
-
-    if(onSubmit(data)!==false){
-      save();
-      dialog.close();
-      render();
-    }
-  };
-
-  dialog.showModal();
-}
-
-function field(label,name,type="text",value=""){
-  return `
-    <label>
-      ${label}
-      <input name="${name}"
-        type="${type}"
-        value="${esc(value)}"
-        required>
-    </label>`;
-}
-
-function newGoal(){
-  const end=new Date();
-  end.setMonth(end.getMonth()+3);
-
-  openDialog(
-    "Crear una nueva meta",
-    `
-    <div class="form-grid">
-      <label class="full">
-        ¿Qué quieres lograr?
-        <input name="titulo" required>
-      </label>
-
-      ${field("Área","area")}
-      ${field("Cantidad","meta","number")}
-      ${field("Unidad","unidad")}
-      ${field("Fecha inicial","desde","date",today())}
-      ${field(
-        "Fecha final",
-        "hasta",
-        "date",
-        end.toLocaleDateString("sv")
-      )}
-
-      <label class="full">
-        ¿Por qué importa?
-        <textarea name="porque"></textarea>
-      </label>
-
-      <label class="full">
-        Paso mínimo
-        <input name="paso" required>
-      </label>
-
-      <label class="full">
-        Si me desvío, haré...
-        <input name="plan" required>
-      </label>
-    </div>`,
-    d=>{
-      if(Number(d.meta)<=0||d.hasta<=d.desde){
-        alert("Revisa la cantidad y las fechas.");
-        return false;
-      }
-
-      const m=normalize({
-        ...d,
-        id:id(),
-        meta:Number(d.meta),
-        actual:0,
-        base:0
-      });
-
-      goals.push(m);
-      event("Creación",m,"Meta incorporada.");
-    }
-  );
-}
-
-function advance(goalId){
-  const m=goals.find(g=>g.id===goalId);
-  if(!m)return;
-
-  openDialog(
-    "Registrar avance",
-    `
-    <p>${esc(m.titulo)}</p>
-
-    ${field(
-      "Cantidad de avance",
-      "amount",
-      "number"
-    )}
-
-    <label>
-      Nota
-      <textarea name="note"></textarea>
-    </label>`,
-    d=>{
-      const n=Number(d.amount);
-
-      if(m.actual+n<0){
-        alert("El acumulado no puede ser negativo.");
-        return false;
-      }
-
-      const previous=m.actual;
-      m.actual+=n;
-
-      m.log.push({
-        f:today(),
-        t:`Avance ${n}. ${d.note}`
-      });
-
-      event(
-        "Avance",
-        m,
-        `${previous} → ${m.actual}. ${d.note}`
-      );
-    }
-  );
-}
-
-function adjust(goalId){
-  const m=goals.find(g=>g.id===goalId);
-  if(!m)return;
-
-  openDialog(
-    "Recalibrar dirección",
-    `
-    <p>
-      Avance conservado:
-      ${number(m.actual)} ${esc(m.unidad)}
-    </p>
-
-    <label>
-      ¿Qué cambió?
-      <select name="cause">
-        <option>Tiempo disponible</option>
-        <option>Energía</option>
-        <option>Recursos</option>
-        <option>Imprevisto</option>
-        <option>Meta mal calibrada</option>
-        <option>Otra causa</option>
-      </select>
-    </label>
-
-    ${field(
-      "Nueva cantidad total",
-      "target",
-      "number",
-      m.meta
-    )}
-
-    ${field(
-      "Nueva fecha final",
-      "deadline",
-      "date",
-      m.hasta
-    )}
-
-    ${field(
-      "Primer paso posible",
-      "step",
-      "text",
-      m.paso
-    )}`,
-    d=>{
-      if(
-        Number(d.target)<=0||
-        d.deadline<=today()
-      ){
-        alert("Revisa la cantidad y la fecha.");
-        return false;
-      }
-
-      const previous={
-        target:m.meta,
-        deadline:m.hasta,
-        actual:m.actual
-      };
-
-      m.meta=Number(d.target);
-      m.base=m.actual;
-      m.desde=today();
-      m.hasta=d.deadline;
-      m.paso=d.step;
-
-      m.log.push({
-        f:today(),
-        t:`Recalibración: ${d.cause}`
-      });
-
-      event(
-        "Recalibración",
-        m,
-        `${d.cause}. Meta anterior: 
-        ${previous.target}.
-        Nueva meta: ${m.meta}.
-        Primer paso: ${d.step}`
-      );
-    }
-  );
-}
-
-function detail(goalId){
-  const m=goals.find(g=>g.id===goalId);
-  if(!m)return;
-
-  const c=calculate(m);
-
-  openDialog(
-    esc(m.titulo),
-    `
-    <p><strong>Área:</strong> ${esc(m.area)}</p>
-    <p><strong>Por qué:</strong> ${esc(m.porque)}</p>
-    <p><strong>Paso mínimo:</strong> ${esc(m.paso)}</p>
-    <p><strong>Plan de retorno:</strong> ${esc(m.plan)}</p>
-    <p><strong>Esperado:</strong> ${number(c.expected)}</p>
-    <p><strong>Ritmo semanal:</strong> ${number(c.rate)}</p>
-
-    <h3>Bitácora</h3>
-
-    ${m.log.slice().reverse().map(l=>`
-      <p>${esc(l.f)} · ${esc(l.t)}</p>
-    `).join("")||"<p>Sin registros.</p>"}`,
-    ()=>{}
-  );
-}
-
-/* =========================
-   7. EVENTOS
-========================= */
-
-document.addEventListener("click",e=>{
-  const b=e.target.closest("[data-action]");
-  if(!b)return;
-
-  const [action,value]=b.dataset.action.split(":");
-
-  if(action==="new")newGoal();
-  if(action==="advance")advance(value);
-  if(action==="adjust")adjust(value);
-  if(action==="detail")detail(value);
-
-  if(action==="navigate"){
-    view=value;
-    render();
-  }
-});
-
-function bindForms(){
-  const review=document.getElementById("reviewForm");
-
-  if(review){
-    review.onsubmit=e=>{
-      e.preventDefault();
-
-      const d=Object.fromEntries(
-        new FormData(review)
-      );
-
-      event(
-        "Revisión semanal",
-        null,
-        `Funcionó: ${d.funciono}.
-        Obstáculo: ${d.obstaculo}.
-        Recurso: ${d.recurso}.
-        Decisión: ${d.accion}`
-      );
-
-      save();
-      alert("Revisión guardada.");
-      view="history";
-      render();
-    };
-  }
-
-  const simulator=document.getElementById(
-    "simulatorForm"
-  );
-
-  if(simulator){
-    simulator.onsubmit=e=>{
-      e.preventDefault();
-
-      const d=Object.fromEntries(
-        new FormData(simulator)
-      );
-
-      const m=goals.find(
-        g=>g.id===d.goalId
-      );
-
-      if(!m)return;
-
-      const rate=Number(d.rate);
-      const weeks=Number(d.weeks);
-      const remaining=Math.max(
-        0,m.meta-m.actual
-      );
-
-      const projected=m.actual+rate*weeks;
-      const necessary=remaining/weeks;
-      const difference=projected-m.meta;
-
-      document.getElementById(
-        "simulationResult"
-      ).innerHTML=`
-        <div class="insight" style="margin-top:20px">
-
-          <div class="eyebrow">
-            Resultado del escenario
-          </div>
-
-          <div class="result">
-            ${number(projected)}
-            ${esc(m.unidad)}
-          </div>
-
-          <p>
-            Meta original:
-            ${number(m.meta)}
-          </p>
-
-          <p>
-            Ritmo necesario:
-            ${number(necessary)} por semana
-          </p>
-
-          <p>
-            Diferencia proyectada:
-            ${number(difference)}
-          </p>
-
-          <h3>
-            ${projected>=m.meta
-              ?"El escenario alcanza la meta."
-              :"El escenario requiere ajustar el ritmo o la meta."}
-          </h3>
-
-          <p class="muted">
-            Esta simulación no modifica
-            tus datos originales.
-          </p>
-
-        </div>`;
-    };
-  }
-}
-
-/* =========================
-   8. RESPALDO
-========================= */
-
-function exportData(){
-  const data={
-    version:"2.1",
-    metas:goals,
-    historial:history
-  };
-
-  const url=URL.createObjectURL(
-    new Blob(
-      [JSON.stringify(data,null,2)],
-      {type:"application/json"}
-    )
-  );
-
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="cauce-respaldo-v2.1.json";
-  a.click();
-
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-async function importData(file){
-  try{
-    const data=JSON.parse(await file.text());
-
-    const imported=Array.isArray(data)
-      ?data
-      :data.metas;
-
-    if(
-      !Array.isArray(imported)||
-      !imported.every(
-        m=>m.titulo&&Number(m.meta)>0
-      )
-    ){
-      throw Error("Respaldo inválido");
-    }
-
-    if(
-      goals.length&&
-      !confirm("¿Reemplazar las metas actuales?")
-    )return;
-
-    goals=imported.map(normalize);
-
-    history=Array.isArray(data)
-      ?[]
-      :(data.historial||[]);
-
-    save();
-    render();
-
-  }catch(e){
-    alert("El archivo no es un respaldo válido.");
-  }
-}
-
-const footer=document.querySelector("footer");
-
-footer.innerHTML+=`
-  <div class="actions"
-    style="justify-content:center;margin-top:10px">
-
-    <button class="btn"
-      id="exportButton">
-      Exportar respaldo
-    </button>
-
-    <label class="btn"
-      style="cursor:pointer">
-      Importar respaldo
-      <input id="importInput"
-        type="file"
-        accept=".json"
-        hidden>
-    </label>
-
-  </div>`;
-
-document.getElementById("exportButton").onclick=
-  exportData;
-
-document.getElementById("importInput").onchange=e=>{
-  const file=e.target.files[0];
-  if(file)importData(file);
-  e.target.value="";
-};
-
-/* =========================
-   9. INICIALIZACIÓN
-========================= */
-
-load();
-render();
-
-</script>
 </body>
 </html>
